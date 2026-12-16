@@ -13,3 +13,4 @@ Future<void> main() async {
     AkzesoApp(bloc: ensamble.lectorBloc(), preferencias: ensamble.preferencias),
   );
 }
+

@@ -8,8 +8,9 @@ import 'package:flutter/widgets.dart';
 import '../../dominio/models/lectura_boleta.dart';
 import 'ajustes_sonido.dart';
 
-/// Un tono distinto y seco por cada resultado.
+/// El acorde de la boleta correcta. El beep de error, para todo lo demás.
 class SonidoLectura {
+  static const String _beepError = 'sonidos/beep_e.mp3';
   SonidoLectura({AudioPlayer? reproductor, AudioContext? contexto})
     : _reproductor = reproductor ?? AudioPlayer(),
       _contexto = contexto ?? _altavoz;
@@ -50,11 +51,7 @@ class SonidoLectura {
       await _asegurar();
       await _reproductor.setReleaseMode(ReleaseMode.release);
       await _parar();
-      await _reproductor.play(
-        BytesSource(_onda(tipo), mimeType: 'audio/wav'),
-        volume: nivel,
-        ctx: _contexto,
-      );
+      await _reproductor.play(_fuente(tipo), volume: nivel, ctx: _contexto);
     } catch (error) {
       debugPrint('No se pudo tocar el sonido: $error');
     }
@@ -150,42 +147,27 @@ class SonidoLectura {
   }
 
   TipoSonido _tipo(LecturaBoleta lectura) {
-    if (lectura.permitida) {
-      return TipoSonido.exito;
-    }
-    return switch (lectura.codigo) {
-      'YA_INGRESO' => TipoSonido.yaIngreso,
-      'PAGO_PENDIENTE' => TipoSonido.pago,
-      'ZONA_NO_PERMITIDA' => TipoSonido.zona,
-      _ => TipoSonido.error,
+    return lectura.permitida ? TipoSonido.exito : TipoSonido.error;
+  }
+
+  Source _fuente(TipoSonido tipo) {
+    return switch (tipo) {
+      TipoSonido.exito => BytesSource(_acorde(), mimeType: 'audio/wav'),
+      TipoSonido.error => AssetSource(_beepError),
     };
   }
 
   Uint8List _tonoContinuo() {
-    return _bucle ??= _ondaNotas(const [(880.0, 1174.0, 220)]);
+    return _bucle ??= _acorde();
   }
 
-  Uint8List _onda(TipoSonido tipo) {
-    final notas = switch (tipo) {
-      TipoSonido.exito => const [
-        (523.0, 659.0, 70),
-        (659.0, 784.0, 70),
-        (784.0, 1046.0, 180),
-      ],
-      TipoSonido.yaIngreso => const [(196.0, 147.0, 160), (147.0, 110.0, 280)],
-      TipoSonido.pago => const [
-        (466.0, 0.0, 90),
-        (466.0, 0.0, 90),
-        (311.0, 233.0, 220),
-      ],
-      TipoSonido.zona => const [
-        (494.0, 370.0, 90),
-        (370.0, 277.0, 90),
-        (277.0, 196.0, 220),
-      ],
-      TipoSonido.error => const [(140.0, 186.0, 420)],
-    };
-    return _ondaNotas(notas);
+  /// El acorde de cuando la boleta entra.
+  Uint8List _acorde() {
+    return _ondaNotas(const [
+      (523.0, 659.0, 70),
+      (659.0, 784.0, 70),
+      (784.0, 1046.0, 180),
+    ]);
   }
 
   Uint8List _ondaNotas(List<(double, double, int)> notas) {
@@ -207,7 +189,7 @@ class SonidoLectura {
         final cuerpo = _duro(2 * math.pi * nota.$1 * t);
         final segunda = nota.$2 == 0 ? 0.0 : _duro(2 * math.pi * nota.$2 * t);
         final mezcla = nota.$2 == 0 ? cuerpo : (cuerpo + segunda) / 2;
-        final muestra = ((mezcla * 0.92 + golpe * 0.08) * ataque * caida).clamp(
+        final muestra = ((mezcla * 0.84 + golpe * 0.05) * ataque * caida).clamp(
           -1.0,
           1.0,
         );
@@ -221,7 +203,7 @@ class SonidoLectura {
   double _duro(double fase) {
     final seno = math.sin(fase);
     final cuadrada = seno >= 0 ? 1.0 : -1.0;
-    return seno * 0.28 + cuadrada * 0.72;
+    return seno * 0.4 + cuadrada * 0.6;
   }
 
   Uint8List _wav(Int16List pcm, int tasa) {

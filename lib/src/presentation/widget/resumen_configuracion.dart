@@ -57,7 +57,7 @@ class ResumenConfiguracion extends StatelessWidget {
                   const SizedBox(height: 14),
                   _ControlLecturas(conteo: conteo),
                   const SizedBox(height: 14),
-                  _FilaSonido(alPulsar: alSonido),
+                  // _FilaSonido(alPulsar: alSonido),
                   const SizedBox(height: 18),
                   const MarcaVersion(),
                 ],

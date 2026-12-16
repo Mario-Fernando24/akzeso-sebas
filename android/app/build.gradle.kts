@@ -18,8 +18,8 @@ android {
         applicationId = "com.akzesologistica.boleteria"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = 1
-        versionName = "1.0.0" // Versión visible para el usuario
+        versionCode = 2
+        versionName = "1.0.2" // Versión visible para el usuario
     }
 
     buildTypes {

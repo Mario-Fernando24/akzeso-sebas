@@ -129,5 +129,5 @@ class TextosApp {
   static const String volumen = 'Volumen';
   static const String probarSonido = 'Probar';
   static const String sonidoExito = 'Acceso permitido';
-  static const String sonidoError = 'Error';
+  static const String sonidoError = 'Acceso denegado';
 }

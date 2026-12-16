@@ -95,23 +95,12 @@ class ControlSonido extends ChangeNotifier {
   AjustesSonido _con(TipoSonido tipo, bool encendido) {
     return switch (tipo) {
       TipoSonido.exito => ajustes.copiar(exito: encendido),
-      TipoSonido.yaIngreso => ajustes.copiar(yaIngreso: encendido),
-      TipoSonido.pago => ajustes.copiar(pago: encendido),
-      TipoSonido.zona => ajustes.copiar(zona: encendido),
       TipoSonido.error => ajustes.copiar(error: encendido),
     };
   }
 
   TipoSonido _tipo(LecturaBoleta lectura) {
-    if (lectura.permitida) {
-      return TipoSonido.exito;
-    }
-    return switch (lectura.codigo) {
-      'YA_INGRESO' => TipoSonido.yaIngreso,
-      'PAGO_PENDIENTE' => TipoSonido.pago,
-      'ZONA_NO_PERMITIDA' => TipoSonido.zona,
-      _ => TipoSonido.error,
-    };
+    return lectura.permitida ? TipoSonido.exito : TipoSonido.error;
   }
 }
 

@@ -155,10 +155,10 @@ class _PaginaLecturaState extends State<PaginaLectura> {
                   ),
                   const Spacer(),
                   _Controles(
-                    sonido: sonido,
+                    // sonido: sonido,
                     alLinterna: () => _control.alternarLinterna?.call(),
-                    alSonido: () => HojaSonido.abrir(context),
-                    alBuscar: _buscarCedula,
+                    // alSonido: () => HojaSonido.abrir(context),
+                    // alBuscar: _buscarCedula,
                   ),
                   const SizedBox(height: 118),
                 ],
@@ -321,16 +321,16 @@ class _EsquinasMarco extends CustomPainter {
 
 class _Controles extends StatelessWidget {
   const _Controles({
-    required this.sonido,
+    // required this.sonido,
     required this.alLinterna,
-    required this.alSonido,
-    required this.alBuscar,
+    // required this.alSonido,
+    // required this.alBuscar,
   });
 
-  final bool sonido;
+  // final bool sonido;
   final VoidCallback alLinterna;
-  final VoidCallback alSonido;
-  final VoidCallback alBuscar;
+  // final VoidCallback alSonido;
+  // final VoidCallback alBuscar;
 
   @override
   Widget build(BuildContext context) {
@@ -339,12 +339,12 @@ class _Controles extends StatelessWidget {
       children: [
         _Circulo(icono: Icons.flashlight_on_outlined, alPulsar: alLinterna),
         const SizedBox(width: 12),
-        _Circulo(
-          icono: sonido ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-          alPulsar: alSonido,
-        ),
-        const SizedBox(width: 18),
-        _Circulo(icono: Icons.search, alPulsar: alBuscar),
+        // _Circulo(
+        //   icono: sonido ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+        //   alPulsar: alSonido,
+        // ),
+        // const SizedBox(width: 18),
+        // _Circulo(icono: Icons.search, alPulsar: alBuscar),
       ],
     );
   }

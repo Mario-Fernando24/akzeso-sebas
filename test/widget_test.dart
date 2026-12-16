@@ -224,10 +224,9 @@ void main() {
 
     expect(find.text(TextosApp.volumen), findsOneWidget);
     expect(find.text(TextosApp.sonidoExito), findsOneWidget);
-    expect(find.text(TextosApp.yaIngreso), findsOneWidget);
-    expect(find.text(TextosApp.pagoPendiente), findsOneWidget);
-    expect(find.text(TextosApp.localidadNoAdmitida), findsOneWidget);
     expect(find.text(TextosApp.sonidoError), findsOneWidget);
+    expect(find.text(TextosApp.yaIngreso), findsNothing);
+    expect(find.text(TextosApp.pagoPendiente), findsNothing);
 
     await tester.tap(find.byTooltip(TextosApp.probarSonido).first);
     await tester.pump();

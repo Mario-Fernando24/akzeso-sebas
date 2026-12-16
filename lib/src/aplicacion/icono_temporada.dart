@@ -27,7 +27,7 @@ class _IconoTemporadaState extends State<IconoTemporada> {
 }
 
 Future<void> aplicarIconoDeTemporada() async {
-  if (kIsWeb) return;
+  if (kIsWeb || !kReleaseMode) return;
   final anio = DateTime.now().year;
   try {
     await DynamicIconChanger().handleAutomaticIconChange(

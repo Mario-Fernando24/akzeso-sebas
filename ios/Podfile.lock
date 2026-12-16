@@ -1,0 +1,22 @@
+PODS:
+  - dynamic_icon_changer (0.0.1):
+    - Flutter
+  - Flutter (1.0.0)
+
+DEPENDENCIES:
+  - dynamic_icon_changer (from `.symlinks/plugins/dynamic_icon_changer/ios`)
+  - Flutter (from `Flutter`)
+
+EXTERNAL SOURCES:
+  dynamic_icon_changer:
+    :path: ".symlinks/plugins/dynamic_icon_changer/ios"
+  Flutter:
+    :path: Flutter
+
+SPEC CHECKSUMS:
+  dynamic_icon_changer: 2ed89bc0b9d3c59773a0f63db1190d589f9d6cfe
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+
+PODFILE CHECKSUM: 3c63482e143d1b91d2d2560aee9fb04ecc74ac7e
+
+COCOAPODS: 1.16.2
