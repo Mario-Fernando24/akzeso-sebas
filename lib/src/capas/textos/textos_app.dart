@@ -4,6 +4,11 @@ class TextosApp {
 
   static const String nombreApp = 'AKZESO';
   static const String version = 'Versión';
+  static const String splashLector = 'Lector de boletas';
+  static const String splashLee = 'Lee';
+  static const String splashValida = 'Valida';
+  static const String splashAcceso = 'Acceso';
+  static const String splashBoleta = 'BOLETA';
   static const String tituloConfigurar = 'Vincular puerta';
   static const String subtituloConfigurar =
       'Toca el código para abrir la cámara.';

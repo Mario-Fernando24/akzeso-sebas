@@ -7,6 +7,7 @@ import '../nucleo/preferencias/preferencias_locales.dart';
 import '../presentation/bloc/lector_bloc.dart';
 import '../presentation/sonido/control_sonido.dart';
 import '../presentation/view/pagina_configurar.dart';
+import '../presentation/widget/pantalla_inicio.dart';
 import '../presentation/widget/visor_camara.dart';
 import 'icono_temporada.dart';
 
@@ -56,7 +57,7 @@ class AkzesoApp extends StatelessWidget {
                   ),
                 );
               },
-              home: PaginaConfigurar(visor: visor),
+              home: PantallaInicio(child: PaginaConfigurar(visor: visor)),
             ),
           ),
         ),
