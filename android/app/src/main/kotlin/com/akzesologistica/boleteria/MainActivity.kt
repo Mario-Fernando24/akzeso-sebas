@@ -1,4 +1,4 @@
-package com.example.boleteria_akzeso_
+package com.akzesologistica.boleteria
 
 import io.flutter.embedding.android.FlutterActivity
 

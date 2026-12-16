@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../capas/textos/textos_app.dart';
 import '../../dominio/models/conteo_lecturas.dart';
 import '../../dominio/models/lector_configurado.dart';
+import 'marca_version.dart';
 
 class ResumenConfiguracion extends StatelessWidget {
   const ResumenConfiguracion({
@@ -57,6 +58,8 @@ class ResumenConfiguracion extends StatelessWidget {
                   _ControlLecturas(conteo: conteo),
                   const SizedBox(height: 14),
                   _FilaSonido(alPulsar: alSonido),
+                  const SizedBox(height: 18),
+                  const MarcaVersion(),
                 ],
               ),
             ),

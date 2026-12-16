@@ -3,6 +3,7 @@ class TextosApp {
   const TextosApp._();
 
   static const String nombreApp = 'AKZESO';
+  static const String version = 'Versión';
   static const String tituloConfigurar = 'Vincular puerta';
   static const String subtituloConfigurar =
       'Toca el código para abrir la cámara.';

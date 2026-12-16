@@ -43,6 +43,8 @@ dependencies:
   android_id: ^0.5.2+1
   toastification: ^3.2.2
   audioplayers: ^6.6.0
+  dynamic_icon_changer: ^0.0.1
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:

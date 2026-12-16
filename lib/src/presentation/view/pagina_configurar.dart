@@ -10,6 +10,7 @@ import '../bloc/lector_evento.dart';
 import '../widget/avisos.dart';
 import '../widget/barra_navegacion.dart';
 import '../widget/hoja_sonido.dart';
+import '../widget/marca_version.dart';
 import '../widget/resumen_configuracion.dart';
 import '../widget/visor_camara.dart';
 import 'pagina_lectura.dart';
@@ -322,6 +323,8 @@ class _VincularPuerta extends StatelessWidget {
           _BotonEscanear(ocupado: estado.ocupado, alPulsar: alAbrirEscaner),
           const SizedBox(height: 24),
           const _IndicadorPasos(),
+          const SizedBox(height: 16),
+          const MarcaVersion(),
         ],
       ),
     );

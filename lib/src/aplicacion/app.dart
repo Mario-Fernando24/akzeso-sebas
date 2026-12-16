@@ -8,6 +8,7 @@ import '../presentation/bloc/lector_bloc.dart';
 import '../presentation/sonido/control_sonido.dart';
 import '../presentation/view/pagina_configurar.dart';
 import '../presentation/widget/visor_camara.dart';
+import 'icono_temporada.dart';
 
 class AkzesoApp extends StatelessWidget {
   const AkzesoApp({
@@ -23,38 +24,40 @@ class AkzesoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: bloc,
-      child: SonidoScope(
-        preferencias: preferencias,
-        child: ToastificationWrapper(
-          child: MaterialApp(
-            title: TextosApp.nombreApp,
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFFEC5C00),
-              ),
-            ),
-            builder: (context, child) {
-              final ancho = MediaQuery.sizeOf(context).width;
-              return DefaultTextStyle.merge(
-                style: const TextStyle(decoration: TextDecoration.none),
-                child: ToastificationConfigProvider(
-                  config: ToastificationConfig(
-                    alignment: Alignment.topCenter,
-                    itemWidth: ancho < 480 ? ancho - 24 : 420,
-                    maxTitleLines: 4,
-                    animationDuration: const Duration(milliseconds: 280),
-                    marginBuilder: (context, alignment) =>
-                        const EdgeInsets.only(top: 12),
-                  ),
-                  child: child!,
+    return IconoTemporada(
+      child: BlocProvider.value(
+        value: bloc,
+        child: SonidoScope(
+          preferencias: preferencias,
+          child: ToastificationWrapper(
+            child: MaterialApp(
+              title: TextosApp.nombreApp,
+              debugShowCheckedModeBanner: false,
+              theme: ThemeData(
+                useMaterial3: true,
+                colorScheme: ColorScheme.fromSeed(
+                  seedColor: const Color(0xFFEC5C00),
                 ),
-              );
-            },
-            home: PaginaConfigurar(visor: visor),
+              ),
+              builder: (context, child) {
+                final ancho = MediaQuery.sizeOf(context).width;
+                return DefaultTextStyle.merge(
+                  style: const TextStyle(decoration: TextDecoration.none),
+                  child: ToastificationConfigProvider(
+                    config: ToastificationConfig(
+                      alignment: Alignment.topCenter,
+                      itemWidth: ancho < 480 ? ancho - 24 : 420,
+                      maxTitleLines: 4,
+                      animationDuration: const Duration(milliseconds: 280),
+                      marginBuilder: (context, alignment) =>
+                          const EdgeInsets.only(top: 12),
+                    ),
+                    child: child!,
+                  ),
+                );
+              },
+              home: PaginaConfigurar(visor: visor),
+            ),
           ),
         ),
       ),
