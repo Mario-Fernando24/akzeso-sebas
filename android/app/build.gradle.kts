@@ -19,7 +19,7 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = 2
-        versionName = "1.0.2" // Versión visible para el usuario
+        versionName = "1.0.3" // Versión visible para el usuario
     }
 
     buildTypes {

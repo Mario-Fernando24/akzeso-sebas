@@ -8,8 +8,9 @@ import 'package:flutter/widgets.dart';
 import '../../dominio/models/lectura_boleta.dart';
 import 'ajustes_sonido.dart';
 
-/// El acorde de la boleta correcta. El beep de error, para todo lo demás.
+/// El beep de la boleta correcta. El beep de error, para todo lo demás.
 class SonidoLectura {
+  static const String _beepExito = 'sonidos/beep.mp3';
   static const String _beepError = 'sonidos/beep_e.mp3';
   SonidoLectura({AudioPlayer? reproductor, AudioContext? contexto})
     : _reproductor = reproductor ?? AudioPlayer(),
@@ -152,7 +153,7 @@ class SonidoLectura {
 
   Source _fuente(TipoSonido tipo) {
     return switch (tipo) {
-      TipoSonido.exito => BytesSource(_acorde(), mimeType: 'audio/wav'),
+      TipoSonido.exito => AssetSource(_beepExito),
       TipoSonido.error => AssetSource(_beepError),
     };
   }
